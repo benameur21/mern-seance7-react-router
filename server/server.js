@@ -4,10 +4,10 @@ import cors from 'cors';
 const app = express();
 const PORT = 5000;
 
-// 1. Autoriser les requetes cross-origin depuis le client React Vite (:5173)
-app.use(cors({ origin: ['http://localhost:5173', 'http://127.0.0.1:5173'] }));
-
-// 2. Parser automatiquement le corps JSON des requetes POST
+// Autorise le client React Vite (port 5173) à interroger ce serveur.
+app.use(cors({
+  origin: ['http://localhost:5173', 'http://127.0.0.1:5173']
+}));
 app.use(express.json());
 
 // Base d'articles initiale (simulant la collection MongoDB)
