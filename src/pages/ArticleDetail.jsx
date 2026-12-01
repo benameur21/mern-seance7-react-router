@@ -1,9 +1,12 @@
+
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import api from '../services/api';
 
 export default function ArticleDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
+
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -20,6 +23,15 @@ export default function ArticleDetail() {
     fetchOne();
   }, [id]);
 
+  const handleDelete = async () => {
+    try {
+      await api.delete(`/articles/${id}`);
+      navigate('/articles');
+    } catch (err) {
+      console.error('Erreur lors de la suppression :', err);
+    }
+  };
+
   if (loading) return <p>Chargement...</p>;
   if (!article) return <p>Article introuvable.</p>;
 
@@ -28,7 +40,12 @@ export default function ArticleDetail() {
       <span className="badge">{article.categorie}</span>
       <h1>{article.titre}</h1>
       <p>{article.contenu}</p>
+
       <Link to="/articles">&larr; Retour à la liste</Link>
+
+      <button onClick={handleDelete}>
+        Supprimer
+      </button>
     </article>
   );
 }
