@@ -1,8 +1,10 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import authRoutes from './routes/authRoutes.js';
+import aiRoutes from './routes/aiRoutes.js';
 import { protect } from './middleware/authMiddleware.js';
 
 
@@ -13,6 +15,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'polytech_mern_s8_secret_2026';
 app.use(cors({ origin: ['http://localhost:5173', 'http://127.0.0.1:5173'] }));
 app.use(express.json());
 app.use('/api/auth', authRoutes);
+app.use('/api/ai', aiRoutes);
 
 // Compte test pre-enregistre : etudiant@polytecsousse.tn / mern2026
 const users = [
