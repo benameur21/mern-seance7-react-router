@@ -2,10 +2,12 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import api from '../services/api';
+import { useSelector } from 'react-redux';
 
 export default function ArticleDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const user = useSelector((state) => state.auth.user);
 
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -43,9 +45,11 @@ export default function ArticleDetail() {
 
       <Link to="/articles">&larr; Retour à la liste</Link>
 
-      <button onClick={handleDelete}>
-        Supprimer
-      </button>
+      {user && (
+        <button onClick={handleDelete}>
+          Supprimer
+        </button>
+      )}
     </article>
   );
 }
